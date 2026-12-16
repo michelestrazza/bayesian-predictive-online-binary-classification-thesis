@@ -1,0 +1,14 @@
+{
+  "status": "completed_and_validated",
+  "studies": [
+    "A",
+    "B",
+    "C"
+  ],
+  "total_runtime_seconds": 14.260969249997288,
+  "study_check_files": [
+    "experiment_a_checks.json",
+    "experiment_b_checks.json",
+    "experiment_c_checks.json"
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "baseline_learning_rate": "1 / (n * log(2))",
+  "batch_fit": {
+    "algorithm": "L-BFGS-B with warm starts across checkpoints",
+    "estimator": "unpenalized logistic maximum likelihood",
+    "failed_fits_in_raw_output": "estimate stored as NaN"
+  },
+  "beta_star": [
+    0.0,
+    1.0
+  ],
+  "checkpoints": [
+    50,
+    100,
+    250,
+    500,
+    1000,
+    2000,
+    5000,
+    10000
+  ],
+  "coefficient_names": [
+    "intercept",
+    "slope"
+  ],
+  "data_generating_process": {
+    "intercept_column": true,
+    "model": "binary logistic regression",
+    "nonintercept_covariates": "Uniform(-sqrt(3), sqrt(3))"
+  },
+  "design": "paired Monte Carlo comparisons within replication",
+  "estimation_methods": [
+    "baseline_raw",
+    "baseline_average",
+    "pr_alpha_0.60_average",
+    "pr_alpha_0.75_average",
+    "pr_alpha_0.90_average",
+    "batch_mle"
+  ],
+  "experiment_name": "polyak_ruppert",
+  "initialization_methods": [
+    "baseline_raw",
+    "baseline_average",
+    "pr_alpha_0.75_average"
+  ],
+  "initialization_reference": "true",
+  "initializations": {
+    "intercept": [
+      2.0,
+      1.0
+    ],
+    "joint": [
+      1.2,
+      -0.6
+    ],
+    "large_slope": [
+      0.0,
+      3.0
+    ],
+    "near": [
+      0.25,
+      0.75
+    ],
+    "true": [
+      0.0,
+      1.0
+    ],
+    "wrong_sign": [
+      0.0,
+      -1.0
+    ],
+    "zero": [
+      0.0,
+      0.0
+    ]
+  },
+  "n_observations": 10000,
+  "n_replications": 2000,
+  "polyak_ruppert": {
+    "averaging_definition": "mean of beta_k for k=averaging_start,...,n",
+    "averaging_start": 1,
+    "coefficient": 2.8853900817779268,
+    "exponents": [
+      0.6,
+      0.75,
+      0.9
+    ],
+    "learning_rate": "coefficient / (n + offset)^exponent",
+    "offset": 0.0,
+    "primary_exponent": 0.75
+  },
+  "seed": 20260903
+}

@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "array_shapes_valid": true,
+  "final_estimates_finite": true,
+  "order_dispersion_finite_and_nonnegative": true,
+  "datasets": 500,
+  "permutations_per_dataset": 20,
+  "within_block_invariance_checked_before_run": true
+}

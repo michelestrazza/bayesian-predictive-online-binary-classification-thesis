@@ -1,0 +1,94 @@
+{
+  "profile": "final",
+  "studies": [
+    "A",
+    "B",
+    "C"
+  ],
+  "n_observations": 10000,
+  "checkpoints": [
+    50,
+    100,
+    250,
+    500,
+    1000,
+    2000,
+    5000,
+    10000
+  ],
+  "batch_sizes": [
+    1,
+    2,
+    5,
+    10,
+    25,
+    50
+  ],
+  "replications_a": 5000,
+  "replications_b": 500,
+  "replications_c": 1000,
+  "order_permutations": 20,
+  "risk_quadrature_nodes": 200,
+  "seed": 2025,
+  "n_jobs": 4,
+  "output_root": "results/minibatch_utility",
+  "beta_star": [
+    0.0,
+    1.0
+  ],
+  "default_beta_init": [
+    0.0,
+    0.0
+  ],
+  "initialization_labels": [
+    "true",
+    "near",
+    "zero",
+    "int",
+    "large",
+    "sign",
+    "joint"
+  ],
+  "initializations": [
+    [
+      0.0,
+      1.0
+    ],
+    [
+      0.25,
+      0.75
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      2.0,
+      1.0
+    ],
+    [
+      0.0,
+      3.0
+    ],
+    [
+      0.0,
+      -1.0
+    ],
+    [
+      1.2,
+      -0.6
+    ]
+  ],
+  "command": [
+    "experiments/run_minibatch_utility.py",
+    "--profile",
+    "final",
+    "--n-jobs",
+    "4"
+  ],
+  "python_version": "3.12.7 (main, Oct  1 2024, 02:05:46) [Clang 16.0.0 (clang-1600.0.26.3)]",
+  "numpy_version": "2.3.1",
+  "cpu_count": 8,
+  "minibatch_update": "theta_k = theta_(k-1) + [1 / (k * B * log(2))] * sum_block score_i(theta_(k-1))",
+  "covariance_validation_included": false
+}

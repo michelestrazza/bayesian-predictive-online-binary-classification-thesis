@@ -1,0 +1,26 @@
+\begin{table}
+\caption{Bias and RMSE of the original OGD, averaged estimators, and batch MLE.}
+\label{tab:polyak-ruppert-main-estimation}
+\begin{tabular}{lrrrrrr}
+\toprule
+Estimator & n & Bias: intercept & RMSE: intercept & Bias: slope & RMSE: slope & Joint RMSE \\
+\midrule
+Average of original OGD & 1000 & 0.0006 & 0.2167 & -0.1203 & 0.2530 & 0.3332 \\
+Batch MLE & 1000 & 0.0022 & 0.0714 & 0.0016 & 0.0770 & 0.1050 \\
+Original OGD & 1000 & 0.0011 & 0.1601 & -0.0838 & 0.1906 & 0.2490 \\
+PR average (α=0.75) & 1000 & 0.0018 & 0.0861 & 0.0352 & 0.1047 & 0.1356 \\
+Average of original OGD & 2000 & 0.0009 & 0.1796 & -0.0977 & 0.2127 & 0.2784 \\
+Batch MLE & 2000 & 0.0029 & 0.0509 & -0.0009 & 0.0535 & 0.0738 \\
+Original OGD & 2000 & 0.0015 & 0.1309 & -0.0689 & 0.1602 & 0.2069 \\
+PR average (α=0.75) & 2000 & 0.0023 & 0.0578 & 0.0197 & 0.0673 & 0.0887 \\
+Average of original OGD & 5000 & 0.0011 & 0.1393 & -0.0749 & 0.1692 & 0.2192 \\
+Batch MLE & 5000 & 0.0013 & 0.0319 & -0.0009 & 0.0347 & 0.0471 \\
+Original OGD & 5000 & 0.0011 & 0.1009 & -0.0534 & 0.1274 & 0.1625 \\
+PR average (α=0.75) & 5000 & 0.0013 & 0.0352 & 0.0085 & 0.0393 & 0.0528 \\
+Average of original OGD & 10000 & 0.0009 & 0.1147 & -0.0615 & 0.1424 & 0.1828 \\
+Batch MLE & 10000 & 0.0001 & 0.0226 & -0.0006 & 0.0244 & 0.0332 \\
+Original OGD & 10000 & 0.0007 & 0.0827 & -0.0442 & 0.1072 & 0.1354 \\
+PR average (α=0.75) & 10000 & 0.0003 & 0.0240 & 0.0048 & 0.0270 & 0.0361 \\
+\bottomrule
+\end{tabular}
+\end{table}

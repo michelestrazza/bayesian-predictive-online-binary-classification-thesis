@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Combined assessment of block mini-batch utility at $n=10,000$.}
+\label{tab:minibatch-combined-assessment}
+\begin{tabular}{rrllrrl}
+\toprule
+B & MSE ratio to OGD & Paired MSE evidence & Prequential-loss evidence & Median order-dispersion ratio & Median initialization-diameter ratio & Strict utility rule \\
+\midrule
+1 & 1.0000 & Inconclusive & Inconclusive & 1.0000 & 1.0000 & Fail \\
+2 & 0.8120 & Improvement & Improvement & 0.6173 & 1.0833 & Pass \\
+5 & 0.8076 & Improvement & Improvement & 0.3498 & 1.2367 & Pass \\
+10 & 0.9498 & Improvement & Improvement & 0.2332 & 1.3906 & Pass \\
+25 & 1.3317 & Deterioration & Deterioration & 0.1360 & 1.6602 & Fail \\
+50 & 1.8136 & Deterioration & Deterioration & 0.0906 & 1.8992 & Fail \\
+\bottomrule
+\end{tabular}
+\end{table}

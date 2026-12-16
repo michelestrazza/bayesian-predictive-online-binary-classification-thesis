@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "array_shapes_valid": true,
+  "minibatch_estimates_finite": true,
+  "prequential_losses_finite_and_nonnegative": true,
+  "population_excess_risks_finite_and_nonnegative": true,
+  "batch_mle_total_fits": 1000,
+  "batch_mle_successful_fits": 999,
+  "batch_mle_failed_fits": 1,
+  "batch_mle_success_rate": 0.999,
+  "batch_mle_failures_excluded_from_benchmark_summaries": true,
+  "batch_mle_success_by_checkpoint": [
+    {
+      "n": 50,
+      "successful_fits": 200,
+      "failed_fits": 0,
+      "total_fits": 200,
+      "success_rate": 1.0
+    },
+    {
+      "n": 100,
+      "successful_fits": 200,
+      "failed_fits": 0,
+      "total_fits": 200,
+      "success_rate": 1.0
+    },
+    {
+      "n": 250,
+      "successful_fits": 200,
+      "failed_fits": 0,
+      "total_fits": 200,
+      "success_rate": 1.0
+    },
+    {
+      "n": 500,
+      "successful_fits": 200,
+      "failed_fits": 0,
+      "total_fits": 200,
+      "success_rate": 1.0
+    },
+    {
+      "n": 1000,
+      "successful_fits": 199,
+      "failed_fits": 1,
+      "total_fits": 200,
+      "success_rate": 0.995
+    }
+  ]
+}

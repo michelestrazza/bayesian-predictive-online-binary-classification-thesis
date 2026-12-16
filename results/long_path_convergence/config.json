@@ -1,0 +1,61 @@
+{
+    "experiment": "long_path_convergence",
+    "research_question": "How do a few OGD trajectories behave over a very long horizon, how quickly do their errors shrink, and do persistent signed errors remain visible?",
+    "beta_star": [
+        0.0,
+        1.0
+    ],
+    "beta_init": [
+        0.0,
+        0.0
+    ],
+    "dimension": 2,
+    "coefficient_names": [
+        "intercept",
+        "slope"
+    ],
+    "n_max": 10000000,
+    "n_replications": 3,
+    "chunk_size": 250000,
+    "base_seed": 2025,
+    "replication_seeds": [
+        9172254312016301036,
+        3523417962181357571,
+        7629093851655777169
+    ],
+    "learning_rate": "1 / (n * log(2))",
+    "checkpoint_grid": {
+        "type": "logarithmic",
+        "requested_number": 400,
+        "actual_number": 344,
+        "first": 1,
+        "last": 10000000
+    },
+    "covariate_distribution": {
+        "name": "standardized_uniform",
+        "lower_bound": -1.7320508075688772,
+        "upper_bound": 1.7320508075688772,
+        "mean": 0.0,
+        "variance": 1.0
+    },
+    "intercept_included": true,
+    "stored_diagnostics": [
+        "beta paths",
+        "signed coefficient errors",
+        "absolute coefficient errors",
+        "Euclidean parameter error",
+        "sqrt(n)-scaled coefficient errors",
+        "sqrt(n)-scaled Euclidean error"
+    ],
+    "interpretation_note": "The mean signed error across three paths is a descriptive pathwise diagnostic, not a precise Monte Carlo estimate of bias.",
+    "elapsed_seconds_by_replication": [
+        46.47955658391584,
+        46.261183041962795,
+        46.1885745000327
+    ],
+    "software": {
+        "python": "3.12.7",
+        "numpy": "2.3.1",
+        "pandas": "2.3.2"
+    }
+}

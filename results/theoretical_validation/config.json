@@ -1,0 +1,102 @@
+{
+    "experiment": "theoretical_validation_monte_carlo",
+    "beta_star": [
+        0.0,
+        1.0
+    ],
+    "beta_init": [
+        0.0,
+        0.0
+    ],
+    "dimension": 2,
+    "coefficient_names": [
+        "intercept",
+        "slope"
+    ],
+    "n_max": 10000,
+    "n_replications": 5000,
+    "base_seed": 2025,
+    "alpha": 0.05,
+    "credible_level": 0.95,
+    "learning_rate": "1 / (n * log(2))",
+    "covariate_distribution": {
+        "name": "standardized_uniform",
+        "lower_bound": -1.7320508075688772,
+        "upper_bound": 1.7320508075688772,
+        "mean": 0.0,
+        "variance": 1.0
+    },
+    "intercept_included": true,
+    "u_computation": {
+        "method": "gauss_legendre",
+        "n_nodes": 500,
+        "evaluated_at": "beta_star"
+    },
+    "table_checkpoints": [
+        50,
+        100,
+        250,
+        500,
+        1000,
+        2000,
+        5000,
+        10000
+    ],
+    "inference_checkpoints": [
+        50,
+        60,
+        72,
+        86,
+        100,
+        104,
+        125,
+        150,
+        180,
+        216,
+        250,
+        259,
+        311,
+        373,
+        448,
+        500,
+        538,
+        645,
+        775,
+        930,
+        1000,
+        1116,
+        1340,
+        1609,
+        1931,
+        2000,
+        2319,
+        2783,
+        3341,
+        4011,
+        4815,
+        5000,
+        5780,
+        6939,
+        8330,
+        10000
+    ],
+    "n_plot_checkpoints_requested": 30,
+    "batch_estimator": {
+        "method": "logistic maximum likelihood",
+        "optimizer": "L-BFGS-B",
+        "warm_start": true
+    },
+    "software": {
+        "python": "3.12.7",
+        "numpy": "2.3.1",
+        "pandas": "2.3.2",
+        "scipy": "1.16.0"
+    },
+    "first_five_replication_seeds": [
+        9172254312016301036,
+        3523417962181357571,
+        7629093851655777169,
+        7722316902119872709,
+        9000249537592615419
+    ]
+}

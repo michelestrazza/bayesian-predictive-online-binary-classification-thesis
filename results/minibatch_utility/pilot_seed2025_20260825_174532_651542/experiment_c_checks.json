@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "array_shapes_valid": true,
+  "estimates_finite": true,
+  "initialization_diameters_finite_and_nonnegative": true,
+  "replications": 100,
+  "initialization_count": 7
+}

@@ -1,0 +1,26 @@
+\begin{table}[htbp]
+\caption{Monte Carlo bias and RMSE of the online gradient descent (OGD) estimator and the batch logistic maximum-likelihood estimator. The RMSE ratio is $\operatorname{RMSE}_{\mathrm{OGD}}/\operatorname{RMSE}_{\mathrm{Batch}}$; values above one indicate a larger estimation error for the one-pass streaming procedure.}
+\label{tab:theoretical-validation-estimation}
+\begin{tabular}{rcrrrrr}
+\toprule
+$n$ & Coefficient & OGD bias & OGD RMSE & Batch bias & Batch RMSE & RMSE ratio \\
+\midrule
+50 & $\beta_0$ & -0.0036 & 0.3652 & -0.0012 & 0.3451 & 1.0581 \\
+50 & $\beta_1$ & -0.2066 & 0.4120 & 0.0747 & 0.3967 & 1.0387 \\
+100 & $\beta_0$ & -0.0035 & 0.3006 & -0.0015 & 0.2301 & 1.3063 \\
+100 & $\beta_1$ & -0.1633 & 0.3423 & 0.0388 & 0.2616 & 1.3086 \\
+250 & $\beta_0$ & -0.0030 & 0.2320 & -0.0022 & 0.1423 & 1.6302 \\
+250 & $\beta_1$ & -0.1226 & 0.2691 & 0.0117 & 0.1585 & 1.6981 \\
+500 & $\beta_0$ & -0.0027 & 0.1903 & -0.0016 & 0.1011 & 1.8824 \\
+500 & $\beta_1$ & -0.0988 & 0.2248 & 0.0063 & 0.1110 & 2.0254 \\
+1000 & $\beta_0$ & -0.0020 & 0.1555 & -0.0000 & 0.0692 & 2.2469 \\
+1000 & $\beta_1$ & -0.0806 & 0.1882 & 0.0021 & 0.0772 & 2.4362 \\
+2000 & $\beta_0$ & -0.0013 & 0.1278 & 0.0008 & 0.0500 & 2.5563 \\
+2000 & $\beta_1$ & -0.0661 & 0.1579 & 0.0005 & 0.0544 & 2.8995 \\
+5000 & $\beta_0$ & -0.0011 & 0.0983 & 0.0002 & 0.0317 & 3.1015 \\
+5000 & $\beta_1$ & -0.0510 & 0.1253 & -0.0001 & 0.0346 & 3.6206 \\
+10000 & $\beta_0$ & -0.0009 & 0.0804 & 0.0001 & 0.0221 & 3.6441 \\
+10000 & $\beta_1$ & -0.0420 & 0.1054 & 0.0004 & 0.0246 & 4.2792 \\
+\bottomrule
+\end{tabular}
+\end{table}

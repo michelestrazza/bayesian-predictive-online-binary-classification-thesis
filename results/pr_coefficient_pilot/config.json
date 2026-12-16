@@ -1,0 +1,82 @@
+{
+  "automatic_recommendation": "candidate with smallest ranking score",
+  "beta_init": [
+    0.0,
+    0.0
+  ],
+  "beta_star": [
+    0.0,
+    1.0
+  ],
+  "checkpoints": [
+    50,
+    100,
+    250,
+    500,
+    1000,
+    2000,
+    5000,
+    10000
+  ],
+  "coefficient_names": [
+    "intercept",
+    "slope"
+  ],
+  "data_generating_process": {
+    "intercept_column": true,
+    "model": "binary logistic regression",
+    "nonintercept_covariates": "Uniform(-sqrt(3), sqrt(3))"
+  },
+  "design": "paired Monte Carlo comparisons within replication",
+  "experiment_name": "pr_coefficient_pilot",
+  "n_observations": 10000,
+  "n_replications": 500,
+  "pilot_data_reused_for_final_experiment": false,
+  "polyak_ruppert": {
+    "averaging_start": 1,
+    "candidates": [
+      {
+        "coefficient": 0.36067376022224085,
+        "method": "pr_c_x0.25_average",
+        "multiplier": 0.25
+      },
+      {
+        "coefficient": 0.7213475204444817,
+        "method": "pr_c_x0.50_average",
+        "multiplier": 0.5
+      },
+      {
+        "coefficient": 1.4426950408889634,
+        "method": "pr_c_x1.00_average",
+        "multiplier": 1.0
+      },
+      {
+        "coefficient": 2.8853900817779268,
+        "method": "pr_c_x2.00_average",
+        "multiplier": 2.0
+      },
+      {
+        "coefficient": 5.7707801635558535,
+        "method": "pr_c_x4.00_average",
+        "multiplier": 4.0
+      }
+    ],
+    "exponent": 0.75,
+    "learning_rate": "coefficient / (n + offset)^exponent",
+    "offset": 0.0,
+    "reference_coefficient": 1.4426950408889634
+  },
+  "purpose": "select c before locking the confirmatory PR experiment",
+  "ranking_score": "mean over selection checkpoints of RMSE(PR candidate) / RMSE(batch MLE)",
+  "reference_methods": {
+    "baseline_average": "gamma_n = 1 / (n * log(2)), average of beta_1,...,beta_n",
+    "baseline_raw": "gamma_n = 1 / (n * log(2)), final iterate",
+    "batch_mle": "unpenalized logistic MLE"
+  },
+  "seed": 20260904,
+  "selection_checkpoints": [
+    2000,
+    5000,
+    10000
+  ]
+}

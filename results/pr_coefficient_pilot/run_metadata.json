@@ -1,0 +1,20 @@
+{
+  "batch_fit_attempts": 4000,
+  "batch_fit_failures": 3,
+  "elapsed_seconds": 130.26069104199996,
+  "finished_at_utc": "2026-09-03T14:15:30.412662+00:00",
+  "numpy_version": "2.3.1",
+  "output_files": [
+    "config.json",
+    "checkpoint_estimates.npz",
+    "coefficient_summary.csv",
+    "coefficient_ranking.csv",
+    "run_metadata.json"
+  ],
+  "python_version": "3.12.7",
+  "recommendation_requires_diagnostic_review": true,
+  "recommended_coefficient": 2.8853900817779268,
+  "recommended_multiplier": 2.0,
+  "recommended_selection_score": 1.1590602891800021,
+  "started_at_utc": "2026-09-03T14:13:20.157133+00:00"
+}

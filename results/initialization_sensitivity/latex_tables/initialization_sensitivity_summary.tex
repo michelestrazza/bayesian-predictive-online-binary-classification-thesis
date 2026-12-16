@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\caption{Monte Carlo sensitivity of online gradient descent to the initial coefficient vector. Within each replication, every initialization is run on the same simulated dataset and observation order. The parameter RMSE is computed relative to $\beta^\star=(0,1)^\top$. The final column reports the median Euclidean separation at $n=10{,}000$ from the trajectory initialized at $\beta_0=\beta^\star$.}
+\label{tab:initialization-sensitivity}
+\begin{tabular}{llrrrrr}
+\toprule
+Initialization & $\beta_0$ & Initial distance & RMSE $n=100$ & RMSE $n=1000$ & RMSE $n=10000$ & Median separation $n=10000$ \\
+\midrule
+true & $(0,\,1)$ & 0.0000 & 0.4202 & 0.2404 & 0.1354 & 0.0000 \\
+near & $(0.25,\,0.75)$ & 0.3536 & 0.4108 & 0.2300 & 0.1275 & 0.0269 \\
+zero & $(0,\,0)$ & 1.0000 & 0.4403 & 0.2369 & 0.1283 & 0.0791 \\
+intercept & $(2,\,1)$ & 2.0000 & 0.7924 & 0.4767 & 0.2802 & 0.1776 \\
+large & $(0,\,3)$ & 2.0000 & 1.2212 & 0.8460 & 0.5577 & 0.4671 \\
+sign & $(0,\,-1)$ & 2.0000 & 0.5821 & 0.3032 & 0.1621 & 0.1380 \\
+joint & $(1.2,\,-0.6)$ & 2.0000 & 0.5841 & 0.3028 & 0.1608 & 0.1311 \\
+\bottomrule
+\end{tabular}
+\end{table}

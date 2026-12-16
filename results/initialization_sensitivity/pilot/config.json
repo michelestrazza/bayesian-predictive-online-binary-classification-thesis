@@ -1,0 +1,315 @@
+{
+    "experiment": "ogd_initialization_sensitivity",
+    "pilot_mode": true,
+    "beta_star": [
+        0.0,
+        1.0
+    ],
+    "dimension": 2,
+    "coefficient_names": [
+        "intercept",
+        "slope"
+    ],
+    "initializations": [
+        {
+            "key": "oracle",
+            "label": "Oracle",
+            "beta_0": [
+                0.0,
+                1.0
+            ],
+            "distance_from_beta_star": 0.0
+        },
+        {
+            "key": "near",
+            "label": "Near",
+            "beta_0": [
+                0.25,
+                0.75
+            ],
+            "distance_from_beta_star": 0.3535533905932738
+        },
+        {
+            "key": "zero",
+            "label": "Zero",
+            "beta_0": [
+                0.0,
+                0.0
+            ],
+            "distance_from_beta_star": 1.0
+        },
+        {
+            "key": "wrong_intercept",
+            "label": "Wrong intercept",
+            "beta_0": [
+                2.0,
+                1.0
+            ],
+            "distance_from_beta_star": 2.0
+        },
+        {
+            "key": "large_slope",
+            "label": "Large slope",
+            "beta_0": [
+                0.0,
+                3.0
+            ],
+            "distance_from_beta_star": 2.0
+        },
+        {
+            "key": "wrong_sign_slope",
+            "label": "Wrong-sign slope",
+            "beta_0": [
+                0.0,
+                -1.0
+            ],
+            "distance_from_beta_star": 2.0
+        },
+        {
+            "key": "joint_error",
+            "label": "Joint error",
+            "beta_0": [
+                1.2,
+                -0.6
+            ],
+            "distance_from_beta_star": 2.0
+        }
+    ],
+    "oracle_initialization": {
+        "index": 0,
+        "key": "oracle",
+        "beta_0": [
+            0.0,
+            1.0
+        ]
+    },
+    "design": {
+        "paired_monte_carlo": true,
+        "same_dataset_within_replication": true,
+        "same_observation_order_within_replication": true,
+        "only_initialization_changes_within_replication": true
+    },
+    "monte_carlo": {
+        "n_max": 10000,
+        "n_replications": 100,
+        "n_plot_checkpoints_requested": 40,
+        "checkpoints": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            11,
+            13,
+            17,
+            22,
+            27,
+            35,
+            44,
+            50,
+            55,
+            70,
+            89,
+            100,
+            113,
+            143,
+            180,
+            229,
+            250,
+            289,
+            367,
+            464,
+            500,
+            588,
+            744,
+            943,
+            1000,
+            1194,
+            1512,
+            1914,
+            2000,
+            2424,
+            3070,
+            3888,
+            4924,
+            5000,
+            6236,
+            7897,
+            10000
+        ],
+        "table_checkpoints": [
+            50,
+            100,
+            250,
+            500,
+            1000,
+            2000,
+            5000,
+            10000
+        ]
+    },
+    "long_path": {
+        "n_long": 100000,
+        "n_checkpoints_requested": 120,
+        "checkpoints": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14,
+            15,
+            17,
+            18,
+            20,
+            22,
+            24,
+            27,
+            30,
+            33,
+            36,
+            40,
+            44,
+            48,
+            50,
+            53,
+            58,
+            64,
+            71,
+            78,
+            86,
+            94,
+            100,
+            104,
+            115,
+            126,
+            139,
+            153,
+            169,
+            186,
+            205,
+            225,
+            248,
+            250,
+            274,
+            301,
+            332,
+            366,
+            403,
+            444,
+            489,
+            500,
+            538,
+            593,
+            653,
+            720,
+            793,
+            873,
+            962,
+            1000,
+            1060,
+            1167,
+            1286,
+            1417,
+            1561,
+            1719,
+            1894,
+            2000,
+            2086,
+            2298,
+            2531,
+            2789,
+            3072,
+            3384,
+            3728,
+            4106,
+            4523,
+            4983,
+            5000,
+            5489,
+            6047,
+            6661,
+            7337,
+            8083,
+            8904,
+            9808,
+            10000,
+            10805,
+            11902,
+            13111,
+            14443,
+            15910,
+            17527,
+            19307,
+            21268,
+            23429,
+            25809,
+            28430,
+            31318,
+            34500,
+            38004,
+            41865,
+            46117,
+            50802,
+            55963,
+            61648,
+            67910,
+            74808,
+            82407,
+            90779,
+            100000
+        ],
+        "seed": 1896749296
+    },
+    "learning_rate": "1 / (n * log(2))",
+    "covariate_distribution": {
+        "name": "standardized_uniform",
+        "lower_bound": -1.7320508075688772,
+        "upper_bound": 1.7320508075688772,
+        "mean": 0.0,
+        "variance": 1.0
+    },
+    "intercept_included": true,
+    "initialization_diameter": {
+        "definition": "max_{k,l} ||beta_n^(k) - beta_n^(l)||_2",
+        "purpose": "maximum separation induced by different initializations on the same data stream"
+    },
+    "oracle_separation": {
+        "definition": "||beta_n^(k) - beta_n^(oracle)||_2",
+        "purpose": "initialization-specific separation from the oracle trajectory on the same data stream"
+    },
+    "parameter_rmse": {
+        "definition": "sqrt(mean_r ||beta_{r,n} - beta_star||_2^2)"
+    },
+    "randomness": {
+        "base_seed": 2025,
+        "first_five_replication_seeds": [
+            1921882075,
+            4271163750,
+            4263108615,
+            1640719343,
+            4095629093
+        ],
+        "long_path_seed": 1896749296
+    },
+    "runtime_seconds": {
+        "monte_carlo": 31.526139749970753,
+        "long_path": 3.200696957996115,
+        "total": 34.72683670796687
+    },
+    "software": {
+        "python": "3.12.7",
+        "numpy": "2.3.1",
+        "pandas": "2.3.2",
+        "scipy": "1.16.0"
+    }
+}

@@ -1,0 +1,16 @@
+\begin{table}
+\caption{Joint estimation and predictive performance at $n=10,000$.}
+\label{tab:minibatch-joint-performance}
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+B & Joint MSE & MSE / OGD MSE & MSE / batch-MLE MSE & Population excess risk & Prequential loss & Paired MSE difference & Paired MSE CI lower & Paired MSE CI upper & Probability of beating OGD & Mean runtime (s) \\
+\midrule
+1 & 0.01780 & 1.00000 & 16.00885 & 0.00163 & 0.59437 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.05868 \\
+2 & 0.01445 & 0.81204 & 12.99982 & 0.00132 & 0.59373 & -0.00334 & -0.00358 & -0.00311 & 0.63440 & 0.03981 \\
+5 & 0.01437 & 0.80764 & 12.92943 & 0.00129 & 0.59367 & -0.00342 & -0.00378 & -0.00306 & 0.53540 & 0.01599 \\
+10 & 0.01690 & 0.94975 & 15.20448 & 0.00150 & 0.59412 & -0.00089 & -0.00131 & -0.00048 & 0.43900 & 0.00800 \\
+25 & 0.02370 & 1.33168 & 21.31859 & 0.00209 & 0.59542 & 0.00590 & 0.00545 & 0.00636 & 0.27220 & 0.00333 \\
+50 & 0.03227 & 1.81356 & 29.03302 & 0.00284 & 0.59713 & 0.01448 & 0.01401 & 0.01495 & 0.15820 & 0.00175 \\
+\bottomrule
+\end{tabular}
+\end{table}

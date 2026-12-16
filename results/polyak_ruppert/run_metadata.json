@@ -1,0 +1,17 @@
+{
+  "batch_fit_attempts": 16000,
+  "batch_fit_failures": 7,
+  "elapsed_seconds": 1396.2605424590001,
+  "finished_at_utc": "2026-09-03T14:46:15.032235+00:00",
+  "numpy_version": "2.3.1",
+  "output_files": [
+    "config.json",
+    "checkpoint_estimates.npz",
+    "estimation_summary.csv",
+    "initialization_summary.csv",
+    "initialization_diameter_summary.csv",
+    "run_metadata.json"
+  ],
+  "python_version": "3.12.7",
+  "started_at_utc": "2026-09-03T14:22:58.827127+00:00"
+}

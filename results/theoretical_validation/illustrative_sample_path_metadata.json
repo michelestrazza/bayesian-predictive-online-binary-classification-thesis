@@ -1,0 +1,15 @@
+{
+    "use_section_7_path": false,
+    "selection_mode": "random_monte_carlo_replication",
+    "path_selection_seed": 2026,
+    "selected_replication_number_one_based": 4260,
+    "selected_replication_index_zero_based": 4259,
+    "selected_replication_data_seed": 3527977528604875390,
+    "panel_endpoints": [
+        1000,
+        5000,
+        10000
+    ],
+    "x_scale": "linear",
+    "credible_level": 0.95
+}

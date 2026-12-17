@@ -2,38 +2,22 @@
 
 **Michele Strazza** · MSc in Economic and Social Sciences · Bocconi University · 2026
 
-Can a single pass through a data stream estimate logistic regression coefficients as accurately as a batch fit? How often do the resulting Bayesian credible intervals contain the true coefficients?
-
-This repository contains the Python simulations and Jupyter notebooks for my master's thesis. I study online gradient descent (OGD) as a Bayesian predictive rule and use Monte Carlo experiments to assess estimation error, uncertainty calibration, and sensitivity to initialization.
+This repository contains the Python simulations and Jupyter notebooks for my master's thesis. I study online gradient descent (OGD) as a Bayesian predictive rule and use Monte Carlo experiments to assess estimation error, uncertainty calibration, and sensitivity to initialization. Finally, I investigate whether Polyak–Ruppert averaging can accelerate convergence in this setting.
 
 This is a research snapshot of the 2026 thesis. The saved results and notebooks let you inspect the analysis without rerunning the simulations.
 
 ## Main findings
 
-At 10,000 observations, **Polyak–Ruppert averaging with a more slowly decaying learning rate reduced joint coefficient RMSE by 73.4%** relative to the original OGD estimator. Averaging the original OGD iterates alone increased the error.
+At 10,000 observations, **Polyak–Ruppert averaging with a more slowly decaying learning rate reduced joint coefficient RMSE by 73.4%** relative to the original OGD estimator. The method improved estimation accuracy, reaching results close to batch estimation, while retaining the ability to process observations online.
 
 ![Joint coefficient RMSE by sample size on logarithmic axes. The Polyak–Ruppert curve approaches the batch maximum likelihood curve as the sample size grows.](figures/polyak_ruppert_joint_rmse.png)
 
-The table reports the root mean squared Euclidean distance between the estimated and true coefficient vectors. Within each of the 2,000 replications, all four estimators used the same observations in the same order. Lower values indicate more accurate estimates.
 
-| Estimator | 1,000 observations | 2,000 | 5,000 | 10,000 |
-| :--- | ---: | ---: | ---: | ---: |
-| Original OGD, last iterate | 0.2490 | 0.2069 | 0.1625 | 0.1354 |
-| Average of the original OGD iterates | 0.3332 | 0.2784 | 0.2192 | 0.1828 |
-| Polyak–Ruppert average | 0.1356 | 0.0887 | 0.0528 | 0.0361 |
-| Batch maximum likelihood | 0.1050 | 0.0738 | 0.0471 | 0.0332 |
-
-The batch benchmark uses successful fits. Across all eight checkpoints, [7 of 16,000 fits failed](results/polyak_ruppert/run_metadata.json). The first three columns above each include 1,999 batch fits. All 2,000 succeeded at 10,000 observations.
-
-*Thesis Table 3 · [View the analysis](notebooks/polyak_ruppert.ipynb) · [Download the summary](results/polyak_ruppert/estimation_summary.csv)*
-
-**Sensitivity to initialization.** I ran each online method from seven starting points on the same data stream and measured the largest distance between any two resulting estimates. At 10,000 observations, the [median distance across replications](results/polyak_ruppert/initialization_diameter_summary.csv) was 0.5957 for original OGD and 0.0073 for the Polyak–Ruppert average (Figure 12).
+**Sensitivity to initialization.** I ran each online method from seven starting points on the same data stream and measured the largest distance between any two resulting estimates. At 10,000 observations, the [median distance across replications](results/polyak_ruppert/initialization_diameter_summary.csv) was 0.5957 for original OGD and 0.0073 for the Polyak–Ruppert average.
 
 **Uncertainty calibration.** In a separate study of 5,000 simulated datasets, the original OGD rule's nominal 95% asymptotic credible intervals narrowed as the sample grew. At 10,000 observations, they covered the fixed intercept in **12.8%** of replications and the fixed slope in **7.8%** ([Table 2 data](results/theoretical_validation/inference_summary.csv)).
 
 The Bayesian approximation describes the conditional distribution of the **random limit** of the OGD iterates under the predictive rule. The coverage experiment asks how often the intervals contain a **fixed coefficient** across repeated samples.
-
-The Polyak–Ruppert average generally lacks the martingale property used to derive the original posterior approximation. The thesis does not establish an analogous approximation for the averaged estimator.
 
 ## Quick start
 
@@ -71,12 +55,6 @@ python -m experiments.run_polyak_ruppert --output-dir results/polyak_ruppert_rer
 
 Compare the new `estimation_summary.csv` with the [saved summary](results/polyak_ruppert/estimation_summary.csv). To have the notebook read the new results, set `RESULTS_DIR` in its first code cell to `PROJECT_ROOT / "results" / "polyak_ruppert_rerun"`.
 
-| Thesis section | Experiment | Analysis | Outputs |
-| :--- | :--- | :--- | :--- |
-| §4.1 · Accuracy, covariance and coverage | [Validation script](experiments/run_theoretical_validation.py) | [Validation notebook](notebooks/theoretical_validation.ipynb) | Figures 1–5, Tables 1–2 |
-| §4.2 · Sensitivity to initialization | [Initialization script](experiments/run_initialization_sensitivity.py) | [Initialization notebook](notebooks/initialization_sensitivity.ipynb) | Figures 6–8 |
-| §4.3 · Polyak–Ruppert averaging | [Averaging script](experiments/run_polyak_ruppert.py) | [Averaging notebook](notebooks/polyak_ruppert.ipynb) | Figures 9–12, Table 3 |
-
 ### Simulation design
 
 Each stream consists of independent observations with a standardized covariate and a binary response. The true intercept and slope are $\beta^\star=(0,1)^\top$.
@@ -95,19 +73,6 @@ $$
 
 The original rule uses $\gamma_n=1/(n\log 2)$. The main Polyak–Ruppert specification uses $\gamma_n=2/(n^{0.75}\log 2)$ and reports the running average $\bar\beta_n=n^{-1}\sum_{i=1}^{n}\beta_i$. A [separate pilot](experiments/run_pr_coefficient_pilot.py) selected the learning-rate coefficient using a different random seed. The main script fixes this value, so the pilot is optional when reproducing Table 3.
 
-### Additional experiments
-
-- [Long-run convergence](notebooks/long_path_convergence.ipynb) follows three independent OGD trajectories for 10 million observations each. The [simulation script](experiments/run_long_path_convergence.py) generates data in chunks. Figure 8 in the thesis uses a separate, one-million-observation stream from the initialization study.
-- [Mini-batch learning](notebooks/minibatch_utility.ipynb) examines how batch size affects estimation, predictive loss, and sensitivity to observation order and initialization. The [simulation script](experiments/run_minibatch_utility.py) supports a small pilot with `--profile pilot`.
-
-The [figures folder](figures/) contains the 12 thesis PDFs, the RMSE plot above and selected plots from these additional experiments. The notebooks also generate alternative formats and diagnostic plots. The earlier prototypes in `archive/` are separate from the thesis workflow.
-
-## Citation and references
-
-Strazza, M. (2026). *Bayesian Predictive Modeling for Online Binary Classification*. Master's thesis, Bocconi University.
-
-- Fortini, S., & Petrone, S. (2025). [Exchangeability, prediction and predictive modeling in Bayesian statistics](https://doi.org/10.1214/24-STS965). *Statistical Science*, 40(1), 40–67. Section 5.2 develops the predictive interpretation of online gradient descent.
-- Polyak, B. T., & Juditsky, A. B. (1992). [Acceleration of stochastic approximation by averaging](https://doi.org/10.1137/0330046). *SIAM Journal on Control and Optimization*, 30(4), 838–855.
 
 ## License
 
